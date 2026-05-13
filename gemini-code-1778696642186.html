@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compu-All | Servicios Eléctricos y Tecnológicos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { line-height: 1.6; color: #333; background-color: #f4f4f4; }
+        
+        :root { 
+            --azul-oscuro: #1a237e; 
+            --amarillo: #ffcc00; 
+            --blanco: #ffffff; 
+            --gris-claro: #f8f9fa;
+        }
+
+        /* HEADER & LOGO */
+        header { 
+            background: var(--blanco); 
+            padding: 1rem 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            border-bottom: 4px solid var(--azul-oscuro); 
+        }
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo-container { 
+            display: flex; 
+            align-items: center; 
+            text-decoration: none; 
+        }
+
+        .logo-img { 
+            height: 85px; 
+            width: auto; 
+            display: block; 
+        }
+        
+        .brand-name { 
+            color: var(--azul-oscuro); 
+            font-size: 3.2rem; 
+            font-weight: 900; 
+            margin-left: 15px; 
+            letter-spacing: -1px; 
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { 
+            color: var(--azul-oscuro); 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: #ff0000; }
+
+        /* HERO SECTION */
+        .hero { 
+            background: linear-gradient(rgba(26, 35, 126, 0.75), rgba(26, 35, 126, 0.75)), 
+                        url('Gemini_Generated_Image_76zood76zood76zo.png'); 
+            height: 65vh; 
+            background-size: cover; 
+            background-position: center; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            color: white; 
+            text-align: center; 
+            padding: 20px;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3rem; margin-bottom: 30px; max-width: 700px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        
+        .btn { 
+            background: var(--amarillo); 
+            color: #000; 
+            padding: 15px 35px; 
+            text-decoration: none; 
+            font-weight: 800; 
+            border-radius: 50px; 
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn:hover { background: #fff; transform: translateY(-3px); }
+
+        /* SERVICIOS */
+        .services { padding: 80px 0; background: var(--gris-claro); }
+        .services h2 { 
+            text-align: center; 
+            margin-bottom: 50px; 
+            color: var(--azul-oscuro); 
+            font-size: 2.5rem;
+            position: relative;
+        }
+        .services h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--amarillo);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { 
+            background: #fff; 
+            padding: 40px; 
+            border-radius: 15px; 
+            text-align: center; 
+            border-bottom: 5px solid transparent;
+            transition: 0.4s; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); 
+        }
+        .card:hover { 
+            border-bottom: 5px solid var(--amarillo); 
+            transform: translateY(-10px);
+        }
+        .card h3 { margin-bottom: 20px; color: var(--azul-oscuro); font-size: 1.5rem; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 50px 20px; background: var(--azul-oscuro); color: white; }
+        
+        /* BOTÓN FLOTANTE WHATSAPP CON IMAGEN */
+        .whatsapp-btn { 
+            position: fixed; bottom: 30px; right: 30px; 
+            width: 65px; height: 65px; 
+            z-index: 1000; transition: 0.3s;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .whatsapp-btn img {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
+        }
+        .whatsapp-btn:hover { transform: scale(1.1); }
+
+        /* Ajustes para móviles */
+        @media (max-width: 768px) { 
+            .brand-name { font-size: 2.2rem; margin-left: 10px; }
+            .logo-img { height: 60px; }
+            nav ul { display: none; } 
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#inicio" class="logo-container">
+                    <img src="IMG-20230301-WA0015-removebg-preview.png" alt="Compu-All Logo" class="logo-img">
+                    <span class="brand-name">COMPU-ALL</span>
+                </a>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Instalaciones Eléctricas de Alta Calidad</h1>
+        <p>Expertos en soluciones integrales de energía y tecnología para tu hogar o empresa.</p>
+        <a href="https://wa.me/593981895157" class="btn" target="_blank">Cotizar por WhatsApp</a>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="container">
+            <h2>Nuestras Especialidades</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>⚡ Redes Eléctricas</h3>
+                    <p>Cableado estructurado, instalaciones industriales y reparación de sistemas eléctricos.</p>
+                </div>
+                <div class="card">
+                    <h3>🛠️ Mantenimiento</h3>
+                    <p>Optimización de tableros, revisión de protecciones y preventivos para evitar fallos.</p>
+                </div>
+                <div class="card">
+                    <h3>💻 Soporte Tecnológico</h3>
+                    <p>Sincronización perfecta entre tu infraestructura eléctrica y tus equipos de computación.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <p style="font-size: 1.5rem; font-weight: bold; margin-bottom: 10px;">COMPU-ALL</p>
+            <p>Servicios Eléctricos y Tecnológicos Profesionales</p>
+            <p><strong>WhatsApp:</strong> 0981895157</p>
+            <p><strong>Ubicación:</strong> Santo Domingo, Ecuador</p>
+            <div style="margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; opacity: 0.6;">
+                &copy; 2026 Compu-All. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/593981895157" class="whatsapp-btn" target="_blank">
+        <img src="WhatsApp_icon.png" alt="WhatsApp Icon">
+    </a>
+
+</body>
+</html>
